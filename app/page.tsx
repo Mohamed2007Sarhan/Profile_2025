@@ -137,15 +137,15 @@ export default function HomePage() {
             <p className="sub">Both certificates relate to the ProFTPD reports above. Click an image to view it full size.</p>
             <div className="grid g2">
               <figure className="cert">
-                <a href="/images/cert-auth-bypass.jpg">
-                  <img src="/images/cert-auth-bypass.jpg" width={1280} height={853} loading="lazy"
+                <a href="/images/cert-auth-bypass.svg">
+                  <img src="/images/cert-auth-bypass.svg" width={1100} height={733} loading="lazy"
                     alt="Certificate of Appreciation for the ProFTPD authentication bypass report, issue 2497" />
                 </a>
                 <figcaption>Certificate of Appreciation: ProFTPD authentication bypass, issue #2497.</figcaption>
               </figure>
               <figure className="cert">
-                <a href="/images/cert-mod-copy.jpg">
-                  <img src="/images/cert-mod-copy.jpg" width={1280} height={853} loading="lazy"
+                <a href="/images/cert-mod-copy.svg">
+                  <img src="/images/cert-mod-copy.svg" width={1100} height={733} loading="lazy"
                     alt="Certificate of Recognition for the ProFTPD mod_copy contribution, commit aab3f55" />
                 </a>
                 <figcaption>Certificate of Recognition: ProFTPD mod_copy, commit aab3f55.</figcaption>
