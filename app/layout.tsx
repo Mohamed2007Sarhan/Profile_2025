@@ -19,7 +19,7 @@ export const metadata: Metadata = {
   icons: { icon: "/icons/icon-192x192.png", apple: "/icons/icon-192x192.png" },
 }
 
-export const viewport = { themeColor: "#0b0f17", colorScheme: "dark" }
+export const viewport = { colorScheme: "dark light" }
 
 export default function RootLayout({
   children,
@@ -27,7 +27,7 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en" className="dark" style={{ colorScheme: "dark", backgroundColor: "#0b0f17" }} suppressHydrationWarning>
+    <html lang="en" className="dark" suppressHydrationWarning>
       <head>
         <meta
           httpEquiv="Content-Security-Policy"
