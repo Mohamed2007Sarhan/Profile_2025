@@ -9,7 +9,7 @@ type Project = { name: string; what: string; stack: string[]; extra?: { label: s
 
 const areas = [
   { title: "AI and LLM internals", text: "Editing, merging and diagnosing language models, and designing the architecture around them.", href: "#ai" },
-  { title: "Blockchain and crypto", text: "Autonomous trading and market-data systems for crypto assets.", href: "#blockchain" },
+  { title: "Blockchain and crypto", text: "Bitcoin transaction mechanics (Replace-By-Fee, mempool) and autonomous crypto trading.", href: "#blockchain" },
   { title: "Software engineering", text: "Backends, APIs and full-stack apps in TypeScript, NestJS, React and Python.", href: "#software" },
   { title: "Security research", text: "Vulnerabilities found and fixed upstream in ProFTPD, plus defensive tooling.", href: "#security" },
 ]
@@ -23,6 +23,9 @@ const ai: Project[] = [
   { name: "CLA-Library", what: "Full Python implementation of Clean Layer Architecture. Modular, with no hardcoded responses: all output comes from the model backend you plug in.", stack: ["Python", "Architecture"] },
 ]
 const chain: Project[] = [
+  { name: "RBF", what: "RBF and mempool ancestry visualizer for Bitcoin Testnet. Shows parent and child transactions, replace-by-fee replacement and double-spend dynamics, with logs that explain each step.", stack: ["Python", "Bitcoin", "Flask"] },
+  { name: "RBF-GUI", what: "Python scripts and a desktop GUI that build a parent transaction with RBF enabled, a dependent child, and a replacement that invalidates the chain.", stack: ["Python", "Bitcoin", "RPC"] },
+  { name: "RBF-Files", what: "RBF monitoring and cancellation system. Watches mempool fee rates, builds replacement transactions and stops when they confirm.", stack: ["Python", "Bitcoin", "Mempool"] },
   { name: "CRYPTOA", what: "Autonomous, AI-powered crypto trading platform with a desktop GUI. Integrates real-time market data and automated strategies.", stack: ["Python", "Crypto", "Desktop"] },
 ]
 const software: Project[] = [
@@ -104,7 +107,7 @@ export default function HomePage() {
             </div>
           </div>
           <div className="proof">
-            <a href="#book"><small>Book · 13 chapters</small><span>Clean Layer Architecture, now becoming research</span></a>
+            <a href="#book"><small>Book · 13 chapters</small><span>Clean Layer Architecture, under review at Mansoura University</span></a>
             <a href="#ai"><small>Open source</small><span>NeuroScalpel, Marge-LLM and more LLM tooling</span></a>
             <a href={PROFTPD_ISSUE}><small>ProFTPD issue #2497</small><span>Authentication bypass, reported and fixed</span></a>
           </div>
@@ -127,7 +130,7 @@ export default function HomePage() {
         <section id="book">
           <div className="wrap feature">
             <div>
-              <p className="eyebrow">Featured · Book and research</p>
+              <p className="eyebrow">Featured · Book · Under review</p>
               <h2>Clean Layer Architecture</h2>
               <p className="role" style={{ fontSize: "1.1rem" }}>A Modular Approach to Artificial Intelligence Systems</p>
               <p>
@@ -136,7 +139,7 @@ export default function HomePage() {
                 policy and orchestration, with safety that fails closed by design.
               </p>
               <p>
-                The book is now being developed into research at a top-14 university worldwide. The reference
+                Status: under review at Mansoura University, Egypt. It is not published yet. The reference
                 implementation is open source as CLA-Library.
               </p>
               <div className="btns" style={{ marginTop: 22 }}>
@@ -224,17 +227,17 @@ export default function HomePage() {
           <div className="wrap">
             <p className="eyebrow">Recognition</p>
             <h2>Certificates</h2>
-            <p className="sub">Both certificates relate to the ProFTPD reports above. Click an image to view it full size.</p>
+            <p className="sub">Both certificates relate to the ProFTPD reports above. Click a certificate to open the image full size.</p>
             <div className="grid g2">
               <figure className="cert">
-                <a href="/images/cert-auth-bypass.svg">
+                <a href="/images/cert-auth-bypass.svg" target="_blank" rel="noopener" aria-label="Open the authentication bypass certificate image">
                   <img src="/images/cert-auth-bypass.svg" width={1100} height={733}
                     alt="Certificate of Appreciation for the ProFTPD authentication bypass report, issue 2497" />
                 </a>
                 <figcaption>Certificate of Appreciation: ProFTPD authentication bypass, issue #2497.</figcaption>
               </figure>
               <figure className="cert">
-                <a href="/images/cert-mod-copy.svg">
+                <a href="/images/cert-mod-copy.svg" target="_blank" rel="noopener" aria-label="Open the mod_copy certificate image">
                   <img src="/images/cert-mod-copy.svg" width={1100} height={733}
                     alt="Certificate of Recognition for the ProFTPD mod_copy contribution, commit aab3f55" />
                 </a>
