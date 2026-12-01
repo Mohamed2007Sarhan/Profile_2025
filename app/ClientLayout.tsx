@@ -28,7 +28,7 @@ function ClientLayoutContent({
 }>) {
   return (
     <LanguageProvider>
-      <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
+      <ThemeProvider attribute="class" defaultTheme="dark" forcedTheme="dark" enableSystem={false} disableTransitionOnChange>
         {children}
       </ThemeProvider>
     </LanguageProvider>
@@ -41,7 +41,7 @@ export default function ClientLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" className="dark" suppressHydrationWarning>
       <body className={`font-sans ${sourceSans.variable} ${playfair.variable} ${GeistMono.variable} antialiased`}>
         <Suspense fallback={null}>
           <ClientLayoutContent>{children}</ClientLayoutContent>
