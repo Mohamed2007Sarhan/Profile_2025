@@ -1,5 +1,6 @@
 import "./portfolio.css"
 import { CvButton } from "@/components/cv-button"
+import { ThemeToggle } from "@/components/theme-toggle"
 
 const GH = "https://github.com/Mohamed2007Sarhan"
 const PROFTPD_ISSUE = "https://github.com/proftpd/proftpd/issues/2497"
@@ -37,6 +38,13 @@ const software: Project[] = [
 const sec: Project[] = [
   { name: "VulnIntel", what: "Autonomous vulnerability research platform. Watches vulnerability feeds, collects exploit intelligence, drafts proof-of-concept code and builds detection rules.", stack: ["Python", "Security"] },
   { name: "chimera-hanybot", what: "Docker-ready network honeypot and active-defense system. Detects intruders, monitors them, sets traps and scans back.", stack: ["Python", "Docker", "Network security"] },
+]
+const MS = "https://learn.microsoft.com/en-us/users/mohamedsarhan-0763/achievements"
+const msCerts = [
+  { name: "Secure Azure AI services", id: "fzhnt3w", img: "azure-ai-security" },
+  { name: "Prepare to develop AI solutions on Azure", id: "ufg9pur3", img: "azure-ai-prepare" },
+  { name: "Introduction to DevOps", id: "vka23b2m", img: "intro-devops" },
+  { name: "Learn continuous integration with GitHub Actions", id: "24rzuskv", img: "github-actions-ci" },
 ]
 const chapters = [
   "The Monolith Problem: Why AI Systems Need Architecture",
@@ -85,6 +93,7 @@ export default function HomePage() {
             <li><a href="#recognition">Recognition</a></li>
             <li><a href="#about">About</a></li>
             <li><a href="#contact">Contact</a></li>
+            <li><ThemeToggle /></li>
           </ul>
         </div>
       </nav>
@@ -244,6 +253,31 @@ export default function HomePage() {
                 <figcaption>Certificate of Recognition: ProFTPD mod_copy. <a className="link" href={PROFTPD_COMMIT} target="_blank" rel="noopener">View commit aab3f55 →</a></figcaption>
               </figure>
             </div>
+          </div>
+        </section>
+
+        <section id="training">
+          <div className="wrap">
+            <p className="eyebrow">Certificates and training</p>
+            <h2>Microsoft Learn achievements</h2>
+            <p className="sub">Completed learning paths, each verifiable on my Microsoft Learn profile.</p>
+            <div className="grid g2">
+              {msCerts.map((c) => (
+                <figure className="cert ms" key={c.id}>
+                  <a className="frame" href={`${MS}/print/${c.id}`} target="_blank" rel="noopener" aria-label={`Open the Microsoft Learn achievement: ${c.name}`}>
+                    <img src={`/images/cert-ms-${c.img}.svg`} width={1000} height={747} loading="lazy"
+                      alt={`Microsoft Learn certificate: ${c.name}, March 3, 2024`} />
+                  </a>
+                  <figcaption>
+                    {c.name}, March 2024. <a className="link" href={`${MS}/print/${c.id}`} target="_blank" rel="noopener">View achievement →</a>
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
+            <p className="sub" style={{ marginTop: 28, marginBottom: 0 }}>
+              <b style={{ color: "#fff" }}>Training:</b> Edraak, February 2024. Introduction to Cyber Security, Cyber Security Attack Techniques,
+              Introduction to Python Programming, Java Programming 3, Building Website Using WordPress.
+            </p>
           </div>
         </section>
 
