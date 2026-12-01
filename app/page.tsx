@@ -1,48 +1,73 @@
 import "./portfolio.css"
+import { CvButton } from "@/components/cv-button"
 
 const GH = "https://github.com/Mohamed2007Sarhan"
 const PROFTPD_ISSUE = "https://github.com/proftpd/proftpd/issues/2497"
 const PROFTPD_COMMIT = "https://github.com/proftpd/proftpd/commit/aab3f559e1e19e786e3897f8812835af222667a7"
 
-const projects = [
-  {
-    name: "Marge-LLM",
-    what: "Merges AI models with 9 mathematical merge methods. Picks a strategy automatically, compares the source models, verifies the result and lets you chat with the merged model.",
-    stack: ["Python", "LLMs"],
-  },
-  {
-    name: "NeuroScalpel",
-    what: "Real-time, precise edits to LLM weights. Targets hallucinations, limits forgetting with LyapLock, and supports orthogonal abliteration.",
-    stack: ["Python", "LLM internals"],
-  },
-  {
-    name: "VulnIntel",
-    what: "Autonomous vulnerability research platform. Watches vulnerability feeds, collects exploit intelligence, drafts proof-of-concept code and builds detection rules.",
-    stack: ["Python", "Security"],
-  },
-  {
-    name: "CLA-Library",
-    what: "A full Python implementation of the CLA paradigm. Modular, with no hardcoded responses: all output comes from the model backend you plug in.",
-    stack: ["Python", "AI"],
-    extra: { label: "Read the CLA book (PDF)", href: "/CLA_Book_1.pdf" },
-  },
-  {
-    name: "chimera-hanybot",
-    what: "Docker-ready network honeypot and active-defense system. Detects intruders, monitors them, sets traps and scans back.",
-    stack: ["Python", "Docker", "Network security"],
-  },
-  {
-    name: "LLM-Abliteration-Suite",
-    what: "Toolkit for changing LLM behavior by editing internal weights.",
-    stack: ["Python", "LLM internals"],
-  },
-  {
-    name: "CRYPTOA",
-    what: "Autonomous crypto trading platform with a desktop GUI and AI-driven decisions.",
-    stack: ["Python", "Crypto", "Desktop"],
-    tagline: "Blockchain / crypto",
-  },
+type Project = { name: string; what: string; stack: string[]; extra?: { label: string; href: string } }
+
+const areas = [
+  { title: "AI and LLM internals", text: "Editing, merging and diagnosing language models, and designing the architecture around them.", href: "#ai" },
+  { title: "Blockchain and crypto", text: "Autonomous trading and market-data systems for crypto assets.", href: "#blockchain" },
+  { title: "Software engineering", text: "Backends, APIs and full-stack apps in TypeScript, NestJS, React and Python.", href: "#software" },
+  { title: "Security research", text: "Vulnerabilities found and fixed upstream in ProFTPD, plus defensive tooling.", href: "#security" },
 ]
+
+const ai: Project[] = [
+  { name: "Marge-LLM", what: "Merges AI models with 9 mathematical merge methods. Picks a strategy automatically, compares the source models, verifies the result and lets you chat with the merged model.", stack: ["Python", "LLMs"] },
+  { name: "NeuroScalpel", what: "Real-time, precise edits to LLM weights. Targets hallucinations, limits forgetting with LyapLock, and supports orthogonal abliteration.", stack: ["Python", "LLM internals"], extra: { label: "Paper repo", href: `${GH}/NeuroScalpel-paper` } },
+  { name: "LLM-Abliteration-Suite", what: "Toolkit for changing LLM behavior by editing internal weights.", stack: ["Python", "LLM internals"] },
+  { name: "sira", what: "Self-Improving Research Agent in pure Python, described in the SIRA paper: a verifier-grounded platform for autonomous AI self-learning.", stack: ["Python", "Agents"], extra: { label: "SIRA paper (PDF)", href: "/SIRA.pdf" } },
+  { name: "Doctor-LLm", what: "AI model diagnostics, repair and monitoring system.", stack: ["Python", "LLM ops"] },
+  { name: "CLA-Library", what: "Full Python implementation of Clean Layer Architecture. Modular, with no hardcoded responses: all output comes from the model backend you plug in.", stack: ["Python", "Architecture"] },
+]
+const chain: Project[] = [
+  { name: "CRYPTOA", what: "Autonomous, AI-powered crypto trading platform with a desktop GUI. Integrates real-time market data and automated strategies.", stack: ["Python", "Crypto", "Desktop"] },
+]
+const software: Project[] = [
+  { name: "movexBackend", what: "Enterprise-scale backend engine for multi-vertical on-demand super apps, unifying several service types in one platform.", stack: ["TypeScript", "Backend"] },
+  { name: "airport", what: "Production-grade GraphQL API for an airport management system.", stack: ["NestJS", "TypeORM", "BullMQ", "GraphQL"] },
+  { name: "GhostMeet.AI", what: "AI meeting assistant that records, transcribes and summarizes conversations into notes and tasks.", stack: ["TypeScript", "AI"] },
+  { name: "indrive-lite", what: "Ride-sharing app where passengers set prices and drivers bid, with an admin panel.", stack: ["React", "Vite", "Node.js"] },
+]
+const sec: Project[] = [
+  { name: "VulnIntel", what: "Autonomous vulnerability research platform. Watches vulnerability feeds, collects exploit intelligence, drafts proof-of-concept code and builds detection rules.", stack: ["Python", "Security"] },
+  { name: "chimera-hanybot", what: "Docker-ready network honeypot and active-defense system. Detects intruders, monitors them, sets traps and scans back.", stack: ["Python", "Docker", "Network security"] },
+]
+const chapters = [
+  "The Monolith Problem: Why AI Systems Need Architecture",
+  "Principles of Clean Layer Architecture",
+  "The Core Language Layer",
+  "The Knowledge Layers: Reasoning, Retrieval, Confidence",
+  "The Safety Layer: Fail-Closed by Design",
+  "The Policy Layer: Compliance and Ethics as Code",
+  "The Maestro Layer: Orchestration and Arbitration",
+  "Fractal Architecture and Micro-Routing",
+  "Supporting Layers: Memory, Persona, Context",
+  "Engineering a CLA System: Reference Implementation",
+  "Testing, Validation and Red-Teaming",
+  "CLA at Scale: Production Operations",
+  "The Future of Layered AI",
+]
+
+function Cards({ items }: { items: Project[] }) {
+  return (
+    <div className="grid g3">
+      {items.map((p) => (
+        <article className="card" key={p.name}>
+          <h3>{p.name}</h3>
+          <p>{p.what}</p>
+          <div className="meta">{p.stack.map((s) => <span className="tag" key={s}>{s}</span>)}</div>
+          <div className="meta" style={{ marginTop: 14, gap: 16 }}>
+            <a className="link" href={`${GH}/${p.name}`}>Repository →</a>
+            {p.extra && <a className="link" href={p.extra.href}>{p.extra.label} →</a>}
+          </div>
+        </article>
+      ))}
+    </div>
+  )
+}
 
 export default function HomePage() {
   return (
@@ -51,9 +76,10 @@ export default function HomePage() {
         <div className="wrap">
           <b>Mohamed Sarhan</b>
           <ul>
-            <li><a href="#security">Security research</a></li>
-            <li><a href="#recognition">Recognition</a></li>
+            <li><a href="#book">Book</a></li>
             <li><a href="#projects">Projects</a></li>
+            <li><a href="#security">Security</a></li>
+            <li><a href="#recognition">Recognition</a></li>
             <li><a href="#about">About</a></li>
             <li><a href="#contact">Contact</a></li>
           </ul>
@@ -63,42 +89,106 @@ export default function HomePage() {
       <main>
         <header className="wrap" style={{ padding: "84px 24px 72px" }}>
           <div className="reveal">
-            <p className="eyebrow">Software engineer · Blockchain · Security research</p>
+            <p className="eyebrow">Software engineer · Blockchain · AI systems · Security</p>
             <h1>Mohamed Sarhan</h1>
-            <p className="role">I build software and find vulnerabilities in code people rely on.</p>
+            <p className="role">I build AI, blockchain and backend software, and write about how to architect it.</p>
             <p className="lede">
-              Software engineer working in Python, C and TypeScript, with a focus on blockchain tooling,
-              AI systems and security. My bug reports have been fixed in ProFTPD, a server used across the internet.
+              Software engineer working in Python, C and TypeScript. Author of the book Clean Layer Architecture,
+              creator of open-source LLM tooling, and credited by the ProFTPD maintainers for two upstream fixes.
             </p>
             <div className="btns">
               <a className="btn p" href="#contact">Get in touch</a>
-              <a className="btn s" href={GH}>GitHub profile</a>
-              <a className="btn s" href="#security">See the security work</a>
+              <a className="btn s" href="#projects">See projects</a>
+              <CvButton />
+              <a className="btn s" href={GH}>GitHub</a>
             </div>
           </div>
           <div className="proof">
-            <a href={PROFTPD_ISSUE}>
-              <small>ProFTPD issue #2497</small>
-              <span>Authentication bypass, reported and fixed</span>
-            </a>
-            <a href={PROFTPD_COMMIT}>
-              <small>ProFTPD commit aab3f55</small>
-              <span>mod_copy policy checks, credited upstream</span>
-            </a>
-            <a href="#projects">
-              <small>Open source</small>
-              <span>LLM, security and crypto tools on GitHub</span>
-            </a>
+            <a href="#book"><small>Book · 13 chapters</small><span>Clean Layer Architecture, now becoming research</span></a>
+            <a href="#ai"><small>Open source</small><span>NeuroScalpel, Marge-LLM and more LLM tooling</span></a>
+            <a href={PROFTPD_ISSUE}><small>ProFTPD issue #2497</small><span>Authentication bypass, reported and fixed</span></a>
           </div>
         </header>
 
-        <section id="security" className="alt">
+        <section className="alt" style={{ padding: "56px 0" }}>
+          <div className="wrap">
+            <p className="eyebrow">What I work on</p>
+            <div className="grid g4">
+              {areas.map((a) => (
+                <a key={a.title} href={a.href} className="card area" style={{ textDecoration: "none" }}>
+                  <h3>{a.title}</h3>
+                  <p style={{ marginBottom: 0 }}>{a.text}</p>
+                </a>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section id="book">
+          <div className="wrap feature">
+            <div>
+              <p className="eyebrow">Featured · Book and research</p>
+              <h2>Clean Layer Architecture</h2>
+              <p className="role" style={{ fontSize: "1.1rem" }}>A Modular Approach to Artificial Intelligence Systems</p>
+              <p>
+                A 13-chapter book (2026) that argues AI systems need the same structural shift software went through
+                from monoliths to services. It splits a system into separate layers: language, knowledge, safety,
+                policy and orchestration, with safety that fails closed by design.
+              </p>
+              <p>
+                The book is now being developed into research at a top-14 university worldwide. The reference
+                implementation is open source as CLA-Library.
+              </p>
+              <div className="btns" style={{ marginTop: 22 }}>
+                <a className="btn p" href="/CLA_Book_1.pdf">Read the book draft (PDF)</a>
+                <a className="btn s" href={`${GH}/CLA-Library`}>CLA-Library on GitHub</a>
+                <a className="btn s" href={`${GH}/CLA`}>CLA repository</a>
+              </div>
+            </div>
+            <div className="outline">
+              <div className="label">Table of contents</div>
+              <ol>{chapters.map((c) => <li key={c}>{c}</li>)}</ol>
+            </div>
+          </div>
+        </section>
+
+        <section id="projects" className="alt">
+          <div className="wrap">
+            <p className="eyebrow">Projects</p>
+            <h2>Selected work</h2>
+            <p className="sub">Open-source code on GitHub, grouped by area. Each card links to its repository.</p>
+            <h4 id="ai" style={{ marginTop: 0 }}>AI and LLM internals</h4>
+            <Cards items={ai} />
+            <h4 id="blockchain">Blockchain and crypto</h4>
+            <Cards items={chain} />
+            <h4 id="software">Software engineering</h4>
+            <Cards items={software} />
+            <h4>Security tooling</h4>
+            <div className="grid g3">
+              {sec.map((p) => (
+                <article className="card" key={p.name}>
+                  <h3>{p.name}</h3>
+                  <p>{p.what}</p>
+                  <div className="meta">{p.stack.map((s) => <span className="tag" key={s}>{s}</span>)}</div>
+                  <div className="meta" style={{ marginTop: 14 }}><a className="link" href={`${GH}/${p.name}`}>Repository →</a></div>
+                </article>
+              ))}
+              <article className="card">
+                <div className="label">Private</div>
+                <h3>kaevex</h3>
+                <p>The firewall of the future. Details are not public yet.</p>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section id="security">
           <div className="wrap">
             <p className="eyebrow">Security research</p>
             <h2>Vulnerabilities reported to ProFTPD</h2>
             <p className="sub">
-              ProFTPD is a widely deployed open-source FTP server. Both items below are public and
-              credit me by name in the maintainers' own words.
+              ProFTPD is a widely deployed open-source FTP server. Both items below are public and credit
+              me by name in the maintainers' own words.
             </p>
             <div className="grid g2">
               <article className="card">
@@ -130,7 +220,7 @@ export default function HomePage() {
           </div>
         </section>
 
-        <section id="recognition">
+        <section id="recognition" className="alt">
           <div className="wrap">
             <p className="eyebrow">Recognition</p>
             <h2>Certificates</h2>
@@ -138,47 +228,18 @@ export default function HomePage() {
             <div className="grid g2">
               <figure className="cert">
                 <a href="/images/cert-auth-bypass.svg">
-                  <img src="/images/cert-auth-bypass.svg" width={1100} height={733} loading="lazy"
+                  <img src="/images/cert-auth-bypass.svg" width={1100} height={733}
                     alt="Certificate of Appreciation for the ProFTPD authentication bypass report, issue 2497" />
                 </a>
                 <figcaption>Certificate of Appreciation: ProFTPD authentication bypass, issue #2497.</figcaption>
               </figure>
               <figure className="cert">
                 <a href="/images/cert-mod-copy.svg">
-                  <img src="/images/cert-mod-copy.svg" width={1100} height={733} loading="lazy"
+                  <img src="/images/cert-mod-copy.svg" width={1100} height={733}
                     alt="Certificate of Recognition for the ProFTPD mod_copy contribution, commit aab3f55" />
                 </a>
                 <figcaption>Certificate of Recognition: ProFTPD mod_copy, commit aab3f55.</figcaption>
               </figure>
-            </div>
-          </div>
-        </section>
-
-        <section id="projects" className="alt">
-          <div className="wrap">
-            <p className="eyebrow">Projects</p>
-            <h2>Selected work</h2>
-            <p className="sub">Open-source code on GitHub. Each card links to the repository.</p>
-            <div className="grid g3">
-              {projects.map((p) => (
-                <article className="card" key={p.name}>
-                  {p.tagline && <div className="label">{p.tagline}</div>}
-                  <h3>{p.name}</h3>
-                  <p>{p.what}</p>
-                  <div className="meta">
-                    {p.stack.map((s) => <span className="tag" key={s}>{s}</span>)}
-                  </div>
-                  <div className="meta" style={{ marginTop: 14, gap: 16 }}>
-                    <a className="link" href={`${GH}/${p.name}`}>Repository →</a>
-                    {p.extra && <a className="link" href={p.extra.href}>{p.extra.label}</a>}
-                  </div>
-                </article>
-              ))}
-              <article className="card">
-                <div className="label">Private</div>
-                <h3>kaevex</h3>
-                <p>The firewall of the future. Details are not public yet.</p>
-              </article>
             </div>
           </div>
         </section>
@@ -189,21 +250,21 @@ export default function HomePage() {
               <p className="eyebrow">About</p>
               <h2>Software engineer from Egypt</h2>
               <p>
-                I write software in Python, C and TypeScript. I read source code closely, which is how I found
-                the ProFTPD issues, and I build the tools I need: model-editing libraries, vulnerability
-                research automation, honeypots and crypto tooling.
+                I write software in Python, C and TypeScript. My work spans AI systems, blockchain and crypto
+                tooling, backend engineering and security. I read source code closely, which is how I found the
+                ProFTPD issues, and I build the tools I need.
               </p>
               <p>
-                I work on blockchain and crypto systems alongside security and AI. I report problems to the
-                maintainers instead of sitting on them.
+                I also write about architecture: my book Clean Layer Architecture lays out a layered design
+                for AI systems, and my SIRA paper studies verifier-grounded self-improving agents.
               </p>
             </div>
             <dl>
               <dt>Languages</dt><dd>Python, C, TypeScript, JavaScript</dd>
-              <dt>Focus</dt><dd>Blockchain tooling, security research, LLM internals</dd>
-              <dt>Web</dt><dd>React, Next.js, Tailwind CSS</dd>
+              <dt>Focus</dt><dd>AI and LLM internals, blockchain, backend, security</dd>
+              <dt>Web</dt><dd>React, Next.js, NestJS, Tailwind CSS</dd>
               <dt>Tools</dt><dd>Docker, Git, Linux</dd>
-              <dt>Languages spoken</dt><dd>Arabic, English</dd>
+              <dt>Spoken</dt><dd>Arabic, English, German</dd>
             </dl>
           </div>
         </section>
@@ -215,6 +276,7 @@ export default function HomePage() {
             <p className="sub">Email is the fastest way to reach me.</p>
             <div className="btns">
               <a className="btn p" href="mailto:prof7mohamedsarhan@gmail.com">prof7mohamedsarhan@gmail.com</a>
+              <CvButton />
               <a className="btn s" href={GH}>GitHub</a>
               <a className="btn s" href="https://www.linkedin.com/in/mohamed-sarhan-a18530383">LinkedIn</a>
             </div>
