@@ -227,21 +227,21 @@ export default function HomePage() {
           <div className="wrap">
             <p className="eyebrow">Recognition</p>
             <h2>Certificates</h2>
-            <p className="sub">Both certificates relate to the ProFTPD reports above. Click a certificate to open the image full size.</p>
+            <p className="sub">Both certificates relate to the ProFTPD reports above. Click a certificate to open its proof on GitHub.</p>
             <div className="grid g2">
               <figure className="cert">
-                <a href="/images/cert-auth-bypass.svg" target="_blank" rel="noopener" aria-label="Open the authentication bypass certificate image">
+                <a href={PROFTPD_ISSUE} target="_blank" rel="noopener" aria-label="Open ProFTPD issue 2497, the proof for this certificate">
                   <img src="/images/cert-auth-bypass.svg" width={1100} height={733}
                     alt="Certificate of Appreciation for the ProFTPD authentication bypass report, issue 2497" />
                 </a>
-                <figcaption>Certificate of Appreciation: ProFTPD authentication bypass, issue #2497.</figcaption>
+                <figcaption>Certificate of Appreciation: ProFTPD authentication bypass. <a className="link" href={PROFTPD_ISSUE} target="_blank" rel="noopener">View issue #2497 →</a></figcaption>
               </figure>
               <figure className="cert">
-                <a href="/images/cert-mod-copy.svg" target="_blank" rel="noopener" aria-label="Open the mod_copy certificate image">
+                <a href={PROFTPD_COMMIT} target="_blank" rel="noopener" aria-label="Open ProFTPD commit aab3f55, the proof for this certificate">
                   <img src="/images/cert-mod-copy.svg" width={1100} height={733}
                     alt="Certificate of Recognition for the ProFTPD mod_copy contribution, commit aab3f55" />
                 </a>
-                <figcaption>Certificate of Recognition: ProFTPD mod_copy, commit aab3f55.</figcaption>
+                <figcaption>Certificate of Recognition: ProFTPD mod_copy. <a className="link" href={PROFTPD_COMMIT} target="_blank" rel="noopener">View commit aab3f55 →</a></figcaption>
               </figure>
             </div>
           </div>
