@@ -6,7 +6,8 @@ font-family:var(--font-source-sans),system-ui,-apple-system,"Segoe UI",Roboto,sa
 .pf .mono{font-family:var(--font-geist-mono),ui-monospace,Menlo,monospace}
 .pf nav{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .pf nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
-.pf nav b{font-weight:700;letter-spacing:-.01em}
+.pf nav b{font-weight:700;letter-spacing:-.01em;white-space:nowrap}
+.pf nav ul a{white-space:nowrap}
 .pf nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0;font-size:15px}
 .pf nav ul a{text-decoration:none;color:var(--mute)}
 .pf nav ul a:hover{color:var(--ink)}
@@ -56,9 +57,9 @@ font-family:var(--font-source-sans),system-ui,-apple-system,"Segoe UI",Roboto,sa
 @media (max-width:760px){
 .pf{font-size:16px}
 .pf section{padding:52px 0}
-.pf nav ul li:nth-child(n+4):not(:last-child){display:none}
+.pf nav ul li:nth-child(-n+2){display:none}
 .pf nav ul{gap:16px}
 .pf .about{grid-template-columns:1fr;gap:24px}
 .pf dl{grid-template-columns:1fr;gap:2px}.pf dt{margin-top:10px}
 .pf h1{font-size:2.2rem}.pf h2{font-size:1.5rem}
-                    }
+}
