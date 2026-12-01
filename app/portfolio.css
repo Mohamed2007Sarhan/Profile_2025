@@ -1,0 +1,64 @@
+.pf{--ink:#0f172a;--mute:#475569;--faint:#64748b;--line:#e2e8f0;--bg:#fff;--soft:#f8fafc;--acc:#1d4ed8;--acc-ink:#1e3a8a;
+font-family:var(--font-source-sans),system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6;font-size:17px;-webkit-font-smoothing:antialiased}
+.pf *{box-sizing:border-box}
+.pf a{color:inherit}
+.pf .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+.pf .mono{font-family:var(--font-geist-mono),ui-monospace,Menlo,monospace}
+.pf nav{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.pf nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.pf nav b{font-weight:700;letter-spacing:-.01em}
+.pf nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0;font-size:15px}
+.pf nav ul a{text-decoration:none;color:var(--mute)}
+.pf nav ul a:hover{color:var(--ink)}
+.pf section{padding:72px 0;border-bottom:1px solid var(--line)}
+.pf section.alt{background:var(--soft)}
+.pf h1{font-size:clamp(2.4rem,6vw,3.6rem);line-height:1.08;letter-spacing:-.03em;margin:0 0 12px;font-weight:750}
+.pf h2{font-size:1.75rem;letter-spacing:-.02em;line-height:1.2;margin:0 0 8px;font-weight:700}
+.pf h3{font-size:1.1rem;margin:0 0 6px;font-weight:650;line-height:1.3}
+.pf .eyebrow{font-size:13px;text-transform:uppercase;letter-spacing:.09em;color:var(--acc);font-weight:650;margin:0 0 10px}
+.pf .lede{font-size:1.2rem;color:var(--mute);max-width:660px;margin:0 0 28px}
+.pf .sub{color:var(--mute);max-width:680px;margin:0 0 32px}
+.pf .role{font-size:1.25rem;color:var(--acc-ink);font-weight:600;margin:0 0 16px}
+.pf .btns{display:flex;flex-wrap:wrap;gap:12px}
+.pf .btn{display:inline-block;padding:11px 20px;border-radius:8px;text-decoration:none;font-weight:600;font-size:15px;border:1px solid var(--ink)}
+.pf .btn.p{background:var(--ink);color:#fff}
+.pf .btn.p:hover{background:#1e293b}
+.pf .btn.s:hover{background:var(--soft)}
+.pf .proof{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:44px}
+.pf .proof a{display:block;padding:16px 18px;border:1px solid var(--line);border-radius:10px;text-decoration:none;background:#fff}
+.pf .proof a:hover{border-color:var(--acc)}
+.pf .proof small{display:block;color:var(--faint);font-size:13px;margin-bottom:2px}
+.pf .proof span{font-weight:600}
+.pf .grid{display:grid;gap:20px}
+.pf .g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr))}
+.pf .g3{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.pf .card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:24px;display:flex;flex-direction:column}
+.pf .card p{margin:0 0 14px;color:var(--mute);font-size:16px}
+.pf .card .meta{margin-top:auto;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px}
+.pf .tag{font-size:12.5px;padding:2px 9px;border-radius:99px;background:var(--soft);border:1px solid var(--line);color:var(--mute)}
+.pf .link{color:var(--acc);font-weight:600;text-decoration:none;font-size:15px}
+.pf .link:hover{text-decoration:underline}
+.pf .label{font-size:12.5px;font-weight:650;color:var(--faint);text-transform:uppercase;letter-spacing:.07em;margin-bottom:8px}
+.pf .cert{margin:0}
+.pf .cert img{width:100%;height:auto;display:block;border-radius:10px;border:1px solid var(--line)}
+.pf .cert figcaption{font-size:14.5px;color:var(--mute);margin-top:10px}
+.pf dl{margin:0;display:grid;grid-template-columns:150px 1fr;gap:10px 20px}
+.pf dt{font-weight:650}
+.pf dd{margin:0;color:var(--mute)}
+.pf .about{display:grid;grid-template-columns:1.3fr 1fr;gap:48px}
+.pf .about p{margin:0 0 14px;color:var(--mute)}
+.pf footer{padding:28px 0;color:var(--faint);font-size:14px}
+.pf footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.pf .reveal{animation:pf-in .5s ease both}
+@keyframes pf-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.pf .reveal{animation:none}}
+.pf a:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:4px}
+@media (max-width:760px){
+.pf{font-size:16px}
+.pf section{padding:52px 0}
+.pf nav ul li:nth-child(n+4):not(:last-child){display:none}
+.pf nav ul{gap:16px}
+.pf .about{grid-template-columns:1fr;gap:24px}
+.pf dl{grid-template-columns:1fr;gap:2px}.pf dt{margin-top:10px}
+.pf h1{font-size:2.2rem}.pf h2{font-size:1.5rem}
+                    }
