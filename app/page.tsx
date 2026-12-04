@@ -3,6 +3,7 @@ import { CvButton } from "@/components/cv-button"
 import { ThemeToggle } from "@/components/theme-toggle"
 
 const GH = "https://github.com/Mohamed2007Sarhan"
+const X = "https://x.com/MohamedSarh8"
 const PROFTPD_ISSUE = "https://github.com/proftpd/proftpd/issues/2497"
 const PROFTPD_COMMIT = "https://github.com/proftpd/proftpd/commit/aab3f559e1e19e786e3897f8812835af222667a7"
 
@@ -37,6 +38,7 @@ const software: Project[] = [
 ]
 const sec: Project[] = [
   { name: "VulnIntel", what: "Autonomous vulnerability research platform. Watches vulnerability feeds, collects exploit intelligence, drafts proof-of-concept code and builds detection rules.", stack: ["Python", "Security"] },
+  { name: "lockswap", what: "Change the lock on encrypted data without losing the data. Staged, resumable migration from legacy RSA/OpenSSL to hybrid post-quantum encryption (X25519 + ML-KEM-768). Prebuilt binaries for Linux, macOS, Windows and FreeBSD.", stack: ["Go", "Post-quantum", "Cryptography"], extra: { label: "Latest release", href: `${GH}/lockswap/releases/latest` } },
   { name: "chimera-hanybot", what: "Docker-ready network honeypot and active-defense system. Detects intruders, monitors them, sets traps and scans back.", stack: ["Python", "Docker", "Network security"] },
 ]
 const MS = "https://learn.microsoft.com/en-us/users/mohamedsarhan-0763/achievements"
@@ -101,18 +103,20 @@ export default function HomePage() {
       <main>
         <header className="wrap" style={{ padding: "84px 24px 72px" }}>
           <div className="reveal">
-            <p className="eyebrow">Software engineer · Blockchain · AI systems · Security</p>
+            <p className="eyebrow">Software engineer · Researcher in AI, blockchain, malware &amp; security · Dental student</p>
             <h1>Mohamed Sarhan</h1>
             <p className="role">I build AI, blockchain and backend software, and write about how to architect it.</p>
             <p className="lede">
-              Software engineer working in Python, C and TypeScript. Author of the book Clean Layer Architecture,
-              creator of open-source LLM tooling, and credited by the ProFTPD maintainers for two upstream fixes.
+              Software engineer and researcher in AI, blockchain, malware and security, and a dental student.
+              Author of the book Clean Layer Architecture, creator of open-source LLM tooling and lockswap, and
+              credited by the ProFTPD maintainers for two upstream fixes.
             </p>
             <div className="btns">
               <a className="btn p" href="#contact">Get in touch</a>
               <a className="btn s" href="#projects">See projects</a>
               <CvButton />
               <a className="btn s" href={GH}>GitHub</a>
+              <a className="btn s" href={X}>X</a>
             </div>
           </div>
           <div className="proof">
@@ -287,7 +291,7 @@ export default function HomePage() {
               <p className="eyebrow">About</p>
               <h2>Software engineer from Egypt</h2>
               <p>
-                I write software in Python, C and TypeScript. My work spans AI systems, blockchain and crypto
+                I write software in Python, C and TypeScript, and I study dentistry. My work spans AI systems, blockchain and crypto
                 tooling, backend engineering and security. I read source code closely, which is how I found the
                 ProFTPD issues, and I build the tools I need.
               </p>
@@ -298,7 +302,8 @@ export default function HomePage() {
             </div>
             <dl>
               <dt>Languages</dt><dd>Python, C, TypeScript, JavaScript</dd>
-              <dt>Focus</dt><dd>AI and LLM internals, blockchain, backend, security</dd>
+              <dt>Focus</dt><dd>AI and LLM internals, blockchain, malware and security research, backend</dd>
+              <dt>Studying</dt><dd>Dentistry</dd>
               <dt>Web</dt><dd>React, Next.js, NestJS, Tailwind CSS</dd>
               <dt>Tools</dt><dd>Docker, Git, Linux</dd>
               <dt>Spoken</dt><dd>Arabic, English, German</dd>
@@ -315,6 +320,7 @@ export default function HomePage() {
               <a className="btn p" href="mailto:prof7mohamedsarhan@gmail.com">prof7mohamedsarhan@gmail.com</a>
               <CvButton />
               <a className="btn s" href={GH}>GitHub</a>
+              <a className="btn s" href={X}>X</a>
               <a className="btn s" href="https://www.linkedin.com/in/mohamed-sarhan-a18530383">LinkedIn</a>
             </div>
           </div>
